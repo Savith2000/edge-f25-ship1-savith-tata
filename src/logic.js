@@ -34,8 +34,23 @@
  */
 // eslint-disable-next-line no-unused-vars
 export function addEntry(entries, text) {
-  // TODO: remove the following line and write your implementation.
-  throw new Error("addEntry() not implemented yet");
+  const trimmedText = text.trim();
+  if (trimmedText === "") {
+    throw new Error("Text cannot be empty");
+  }
+  
+  const now = new Date();
+  const timestamp = now.toISOString();
+  const formattedTimestamp = timestamp.replace('T', ' ').slice(0, 19);
+  
+  const newEntry = { t: formattedTimestamp, v: trimmedText };
+  const newEntries = [newEntry];
+  
+  for (let i = 0; i < entries.length; i++) {
+    newEntries.push(entries[i]);
+  }
+  
+  return newEntries;
 }
 
 /**
@@ -53,8 +68,24 @@ export function addEntry(entries, text) {
  */
 // eslint-disable-next-line no-unused-vars
 export function deleteEntry(entries, index) {
-  // TODO: remove the following line and write your implementation.
-  throw new Error("deleteEntry() not implemented yet");
+  if (index < 1) {
+    return entries;
+  }
+  if (index > entries.length) {
+    return entries;
+  }
+  if (!Number.isInteger(index)) {
+    return entries;
+  }
+  
+  const newEntries = [];
+  for (let i = 0; i < entries.length; i++) {
+    if (i !== index - 1) {
+      newEntries.push(entries[i]);
+    }
+  }
+  
+  return newEntries;
 }
 
 /**
@@ -73,6 +104,23 @@ export function deleteEntry(entries, index) {
  */
 // eslint-disable-next-line no-unused-vars
 export function searchEntries(entries, query) {
-  // TODO: remove the following line and write your implementation.
-  throw new Error("searchEntries() not implemented yet");
+  if (!query) {
+    return entries;
+  }
+  if (query.trim() === "") {
+    return entries;
+  }
+  
+  const lowerQuery = query.toLowerCase();
+  const matchingEntries = [];
+  
+  for (let i = 0; i < entries.length; i++) {
+    const entry = entries[i];
+    const entryText = entry.v.toLowerCase();
+    if (entryText.includes(lowerQuery)) {
+      matchingEntries.push(entry);
+    }
+  }
+  
+  return matchingEntries;
 }

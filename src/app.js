@@ -55,10 +55,8 @@ function render(list) {
     li.appendChild(delBtn);
     listEl.appendChild(li);
   });
-  // TODO (baseline): Update stats to reflect the displayed list instead of full entries
-  // Replace 'entries' below with 'list' parameter to show filtered stats
-  const count = entries.length;
-  const avg = meanLength(entries.map((e) => e.v));
+  const count = list.length;
+  const avg = meanLength(list.map((e) => e.v));
   statsEl.textContent = `Count: ${count} | Mean length: ${avg.toFixed(2)} chars`;
 }
 
@@ -119,9 +117,15 @@ listEl.addEventListener("click", (event) => {
 let debounceTimer = null;
 
 searchInput.addEventListener("input", () => {
-  // TODO: Clear any existing timer
-  // TODO: Set a new timer to filter and render after 300ms delay
-  // Hint: Use setTimeout and call searchEntries() then render()
+  if (debounceTimer) {
+    clearTimeout(debounceTimer);
+  }
+  
+  debounceTimer = setTimeout(() => {
+    const query = searchInput.value;
+    const filteredList = query ? searchEntries(entries, query) : entries;
+    render(filteredList);
+  }, 300);
 });
 
 // TODO (hard mode): Add keyboard shortcuts.
